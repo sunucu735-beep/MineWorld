@@ -16,6 +16,7 @@ MineWorld is a Minecraft community discovery platform built with Next.js App Rou
 - Player profile editing with row-level security.
 - Public directory for approved community servers.
 - Authenticated server submissions, held in a pending moderation state.
+- Admin moderation queue protected by the Supabase `app_metadata.role = admin` claim.
 
 ## Database
 
@@ -29,3 +30,11 @@ The MineWorld Supabase project contains `profiles` and `community_servers`. Both
 - Optional VIP cosmetics that do not gate core gameplay.
 
 Game servers do not run on Vercel. Do not put Supabase service-role or secret keys in browser-visible environment variables or source control.
+
+## Admin access
+
+To grant moderation access, use the Supabase Dashboard to set `app_metadata` for the intended Auth user to `{ "role": "admin" }`. Do not set this in user-editable `user_metadata`. The admin page is `/admin/servers`.
+
+## Deployment
+
+Vercel should be connected to the GitHub repository `sunucu735-beep/MineWorld`. Add the two public Supabase variables from `.env.example` to Production, Preview, and Development. Configure the Supabase Auth redirect allow-list for the deployed domain's `/auth/callback` route and the local development callback.
