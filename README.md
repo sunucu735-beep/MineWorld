@@ -1,25 +1,31 @@
 # MineWorld
 
-Minecraft community discovery platform built with Next.js App Router and TypeScript.
+MineWorld is a Minecraft community discovery platform built with Next.js App Router, TypeScript, and Supabase.
 
-## Development
+## Local development
 
-```bash
-npm install
-npm run dev
-```
+1. Install Node.js 20 or newer.
+2. Copy `.env.example` to `.env.local` and fill in the MineWorld Supabase project URL and publishable key.
+3. Run `npm install` and `npm run dev`.
 
-## Current scope
+## Implemented
 
-- Responsive Turkish landing page
-- Product positioning for free access and optional cosmetic VIP perks
-- Placeholder for community server discovery
+- Responsive Turkish landing page.
+- Supabase email/password sign-up and sign-in with cookie-based SSR sessions.
+- Email confirmation callback and password reset flow.
+- Player profile editing with row-level security.
+- Public directory for approved community servers.
+- Authenticated server submissions, held in a pending moderation state.
 
-## Planned architecture
+## Database
 
-- Supabase Auth and PostgreSQL for accounts, profiles, and server listings
-- Separately hosted Java/Bedrock game servers (game servers do not run on Vercel)
-- Compatible browser-play gateway/client, validated separately for Java and Bedrock
-- Official-account-based launcher; no cracked/offline authentication bypass
+The MineWorld Supabase project contains `profiles` and `community_servers`. Both tables have RLS enabled. User submissions cannot set their own approval status; approval must be performed through a trusted moderation process.
 
-Keep secrets out of client-side environment variables. Configure production secrets in the hosting provider.
+## Planned next
+
+- Admin moderation interface and audit history.
+- Official server status integration and separate game-server hosting.
+- Validated Java and Bedrock connectivity, then browser-play and launcher prototypes.
+- Optional VIP cosmetics that do not gate core gameplay.
+
+Game servers do not run on Vercel. Do not put Supabase service-role or secret keys in browser-visible environment variables or source control.
