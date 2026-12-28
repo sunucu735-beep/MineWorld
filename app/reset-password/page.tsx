@@ -1,0 +1,9 @@
+"use client";
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import { createClient } from "@/lib/supabase/client";
+export default function ResetPasswordPage(){
+ const [password,setPassword]=useState("");const [confirm,setConfirm]=useState("");const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");const [error,setError]=useState("");
+ async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();setError("");setMessage("");if(password!==confirm){setError("Şifreler eşleşmiyor.");return;}setBusy(true);try{const supabase=createClient();const {data,error:sessionError}=await supabase.auth.getUser();if(sessionError||!data.user)throw new Error("Bağlantı geçersiz veya süresi dolmuş. Yeni bağlantı iste.");const {error}=await supabase.auth.updateUser({password});if(error)throw error;await supabase.auth.signOut();setMessage("Şifren güncellendi. Oturum kapatıldı; yeni şifrenle giriş yapabilirsin.");}catch(e){setError(e instanceof Error?e.message:"Şifre güncellenemedi.");}finally{setBusy(false);}}
+ return <main className="auth-shell"><section className="auth-card"><Link className="auth-brand" href="/"><span>MW</span> mine<strong>world</strong></Link><p className="section-kicker">HESAP GÜVENLİĞİ</p><h1>Yeni şifre belirle.</h1><form className="auth-form" onSubmit={submit}><label>Yeni şifre<input type="password" minLength={8} value={password} onChange={e=>setPassword(e.target.value)} required/></label><label>Yeni şifreyi tekrar yaz<input type="password" minLength={8} value={confirm} onChange={e=>setConfirm(e.target.value)} required/></label><button className="auth-submit" disabled={busy}>Şifreyi güncelle</button></form>{message&&<p className="auth-message">{message}</p>}{error&&<p className="auth-error">{error}</p>}<Link className="auth-back" href="/login">← Giriş sayfasına dön</Link></section></main>;
+}
